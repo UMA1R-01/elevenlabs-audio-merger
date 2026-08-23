@@ -2,6 +2,12 @@ __pycache__/
 *.pyc
 *.pyo
 
+# PyInstaller / Inno Setup build output
+build/
+dist/
+dist_installer/
+*.spec
+
 # Local Claude Code permissions, not meant to be shared
 .claude/settings.local.json
 

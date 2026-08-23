@@ -38,6 +38,14 @@ TTS services like ElevenLabs generate long narration as separate clips (per para
 
 ## Installation
 
+### Windows: installer (recommended)
+
+Download `AudioMerger-Setup-vX.Y.Z.exe` from the [latest release](https://github.com/UMA1R-01/elevenlabs-audio-merger/releases/latest) and run it. It installs Audio Merger with a Start Menu entry and an uninstaller, no Python required. You still need ffmpeg on your PATH (see below).
+
+If you'd rather not install anything, `elevenlabs-audio-merger-vX.Y.Z-windows-x64.zip` in the same release has a portable `AudioMerger.exe` you can just unzip and run.
+
+### From source (any OS)
+
 ```bash
 git clone https://github.com/UMA1R-01/elevenlabs-audio-merger.git
 cd elevenlabs-audio-merger
@@ -140,6 +148,17 @@ Total duration: 14.3 min
 | `--no-report` | off | Skip writing the `.report.txt` sidecar |
 
 Run `python audio_merger.py --help` for the full list, including the exhale-detection tuning knobs (`--exhale-min-ms`, `--exhale-max-ms`, `--exhale-zcr-thresh`, `--exhale-flatness-thresh`) and frame analysis settings (`--frame-ms`, `--hop-ms`).
+
+## Building the Windows installer
+
+The release installer is built in two steps: [PyInstaller](https://pyinstaller.org/) freezes the script into a standalone exe, then [Inno Setup](https://jrsoftware.org/isinfo.php) packages that exe into a proper Setup.exe with a Start Menu entry and uninstaller.
+
+```bash
+pip install pyinstaller
+python -m PyInstaller --onefile --windowed --name AudioMerger audio_merger.py
+```
+
+Then compile `installer/AudioMerger.iss` with Inno Setup's `ISCC.exe` (or open it in the Inno Setup IDE and press Compile). The output lands in `dist_installer/`.
 
 ## License
 
