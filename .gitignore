@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.pyo
+
+# Local Claude Code permissions, not meant to be shared
+.claude/settings.local.json
+
+# Common output/report artifacts from running the tool locally
+*.report.txt
